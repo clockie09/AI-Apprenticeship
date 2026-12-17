@@ -1,0 +1,14 @@
+{
+    // Use this Git executable for VS Code's source-control integration.
+    "git.path": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    // Workspace-scoped edit approval behavior for Copilot Chat.
+    "chat.tools.edits.autoApprove": {
+        "**": true
+    },
+    "chat.editing.autoAcceptDelay": 1000
+}

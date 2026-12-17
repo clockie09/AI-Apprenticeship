@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond The Grid - Test Results</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #43515e;
+      --line: #c4cbd2;
+      --panel: #f3f6f8;
+      --link: #0756a5;
+      --pass: #14532d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    a { color: var(--link); }
+    a:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      padding: .5rem;
+      background: #fff;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; z-index: 1; }
+    header, main, footer { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    header { padding-block: 2rem 1rem; }
+    main { padding-bottom: 3rem; }
+    h1 { margin-block: .2rem .7rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    h2 { margin-top: 2rem; }
+    .eyebrow { color: var(--muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .summary, .note { padding: 1rem; border-left: .3rem solid #384b5c; background: var(--panel); }
+    .status { color: var(--pass); font-weight: 800; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { padding: .75rem 0; text-align: left; font-weight: 700; }
+    th, td { padding: .75rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--panel); }
+    code { overflow-wrap: anywhere; }
+    footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); }
+    @media print {
+      a { color: inherit; }
+      .skip-link, nav { display: none; }
+      header, main, footer { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header>
+    <p class="eyebrow">Beyond The Grid</p>
+    <h1>Test results</h1>
+    <p>Latest results for the generated dashboard, Python unit tests, and browser checks.</p>
+    <p class="note"><strong>Latest test run:</strong> <time datetime="2026-12-17T14:14:20.168Z">17 December 2026 at 14:14:20 UTC</time>.</p>
+    <nav aria-label="Related project pages">
+      <a href="../beyond_the_grid/index.html">Open the app</a> |
+      <a href="../tests/playwright-tests.js">View Playwright test code</a> |
+      <a href="accessibility-report.html">Read the accessibility report</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <p class="summary">The dashboard refresh and scheduled updates were verified. All 7 Python unit tests and all 5 Playwright browser tests passed. Checks cover dashboard content, selected accessibility behaviors, narrow-screen reflow, local preview assets, and the structure of both reports.</p>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Checks and results</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Latest test results</caption>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+              <th scope="col">Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Dashboard refresh</th>
+              <td class="status">PASS</td>
+              <td><code>python "src\Beyond the Grid.py" --refresh</code> completed and wrote the current dashboard. It collected six Formula1.com headlines, OpenF1 data for 29 non-cancelled 2026 Race and Sprint sessions, and 1,172 Jolpi race records across 12 pages.</td>
+            </tr>
+            <tr>
+              <th scope="row">Python unit tests</th>
+              <td class="status">7 PASS, 0 FAIL</td>
+              <td><code>python -m unittest discover -s tests</code> passed tests for unique official headlines, OpenF1 session filtering and speed aggregation, Jolpi pagination and circuit winner mapping, safe JavaScript serialization, template data insertion, and preview refresh scheduling.</td>
+            </tr>
+            <tr>
+              <th scope="row">Scheduled Gossip source refresh</th>
+              <td class="status">PASS</td>
+              <td>The preview server now refreshes every 30 minutes while running. Focused tests verified that a due interval refreshes the generated app and that generator edits still trigger an immediate refresh.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dashboard content</th>
+              <td class="status">PASS</td>
+              <td>Browser checks found 24 calendar cards and circuit maps, each with up to three recent Jolpi winners where available; 22 driver cards, 25 driver standings rows and flags, 11 constructor rows and logos, 25 OpenF1 average speed-trap rows, 6 news cards, and 5 source cards. Gossip is rendered as a newsletter briefing with a yellow source-check time above its story cards.</td>
+            </tr>
+            <tr>
+              <th scope="row">Keyboard and sampled accessibility checks</th>
+              <td class="status">PASS</td>
+              <td>Enter and Space selected navigation sections; button states, link names, calendar link context, focus visibility, and the polite live region passed. All three sampled text/background pairs met the 4.5:1 contrast threshold.</td>
+            </tr>
+            <tr>
+              <th scope="row">Responsive layout and preview assets</th>
+              <td class="status">PASS</td>
+              <td>The calendar with winner histories, both standings views, the driver speed table, Gossip, and Sources did not overflow at 320 CSS pixels. The local car image and preview version endpoint returned HTTP 200.</td>
+            </tr>
+            <tr>
+              <th scope="row">Report structure</th>
+              <td class="status">PASS</td>
+              <td>Both reports passed checks for English metadata, expected title, main landmark, captioned table, skip link, and no horizontal overflow at 320 CSS pixels.</td>
+            </tr>
+            <tr>
+              <th scope="row">Syntax and source configuration</th>
+              <td class="status">PASS</td>
+              <td>Maintained Python files compiled, the Playwright test file passed <code>node --check</code>, and <code>config/sources.config.json</code> parsed as valid JSON.</td>
+            </tr>
+            <tr>
+              <th scope="row">Playwright browser suite</th>
+              <td class="status">5 PASS, 0 FAIL</td>
+              <td><code>node --test tests\playwright-tests.js</code> completed all five tests with no failures, cancellations, or skips. The calendar winner entries were checked for year, driver, and team; the OpenF1 table was checked for 25 drivers and km/h values.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Scope and limitations</h2>
+      <ul>
+        <li>Browser checks cover the tested sections and interactions; they do not independently verify every schedule fact or external destination.</li>
+        <li>Contrast checks cover three sampled text/background pairs, not every text style or image background.</li>
+        <li>These results are not a full WCAG conformance audit; see the <a href="accessibility-report.html">accessibility report</a> for coverage limits.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Test results for the local Beyond The Grid project. Browser checks used the running local preview.</p>
+  </footer>
+</body>
+</html>
